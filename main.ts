@@ -1,29 +1,28 @@
-// Seven-Day Desk-Break Plan — entry program for the make.fun bounty.
-// Writes the plan text to entry.txt in the output directory.
-
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const plan = [
-  "Seven-Day Desk-Break Plan (no equipment; pain-free range, stop if it hurts)",
-  "Daily 60-sec reset: look 20 feet away 20 sec, then 4 breaths (in 4, out 6). Then 3 min focus (4 min total):",
-  "Day 1, 10:30 (stiffness) Neck: chin tuck 5 sec x5; ear-to-shoulder 15 sec/side; shoulder rolls x8 each way; shrug-and-drop x6.",
-  "Day 2, 11:00 (glare peak) Eyes: palming 30 sec; near-far focus shifts x8; slow blinks x10; eye circles x4 each way.",
-  "Day 3, 14:00 (post-lunch slump) Posture: blade squeezes 5 sec x8; chest opener 20 sec x2; seated cat-cow x6; sit tall 30 sec.",
-  "Day 4, 10:30 Back: seated twist 15 sec/side; side bend 15 sec/side; forward fold 20 sec; march in place 30 sec.",
-  "Day 5, 15:00 (typing fatigue) Wrists: prayer stretch 15 sec; reverse prayer 15 sec; wrist circles x8; finger spreads x10.",
-  "Day 6, 11:30 Legs: figure-four 20 sec/side; calf raises x12; ankle circles x8; walk 1min.",
-  "Day 7, 14:30 Circuit (5 min): chin tuck x5; chest opener 20 sec; twist 15 sec/side; wrist circles x8; 2 min box breathing.",
-].join("\n");
+const plan: string[] = [
+  "7-Day Desk Breaks 4min/day, no kit. Seated; stand=hold desk. Stop if pain/dizzy/tingles. Breaths in4/out6.",
+  "Mon 10:00 stiffness, neck: chin tucks 5s x5, ear to shoulder no pulling 15s/side, shrug-and-drop x6, far gaze 20s, breaths x5 =2:35",
+  "Tue 11:00 glare, shoulders: shoulder rolls back 8x3s, palms over closed eyes 30s, eye circles 4x2s/way, squeeze blades 6x5s, breaths x5 =2:45",
+  "Wed 14:00 slump: cat-cow (round/arch) 6x6s, seated twist, hips still, 15s/side, gaze 20s, breaths x5 =2:35",
+  "Thu 15:00 wrists: prayer stretch 15s, reverse prayer (backs of hands together) 15s, wrist circles 8x2s/way, blinks 10x2s, sit tall 30s, breaths x4 =2:50",
+  "Fri 10:30 legs: seated march 30s, stand (hold desk) calf raises 10x3s, ankle circles 8x2s, gaze 20s, stand tall 30s, breaths x4 =3:05",
+  "Sat 11:00 chest opener 20s x2, ear to shoulder 20s/side, near-far gaze 5x5s, squeeze blades 8x5s, breaths x6 =3:40",
+  "Sun 16:00 shutdown: chin tucks 5s x5, twist 15s/side, gaze 20s, sit tall 30s, breaths x8, set Mon alarm =3:20",
+];
 
-// The bounty gate accepts UTF-8 text of 1-1000 characters; refuse to
-// write anything outside that so a bad plan fails here, not at grading.
-// Keep a one-character safety margin under the 1000-character gate.
-const length = [...plan].length;
-if (length === 0 || length > 999) {
-  throw new Error(`invalid entry: ${length} chars`);
+const MAX_CHARS = 999;
+
+function assertWithinLimit(text: string): void {
+  if (text.length > MAX_CHARS) {
+    throw new Error(`entry too long: ${text.length} chars (max ${MAX_CHARS})`);
+  }
 }
 
-const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(dir, { recursive: true });
-writeFileSync(join(dir, "entry.txt"), plan, "utf8");
+const text = plan.join("\n");
+assertWithinLimit(text);
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), text);
